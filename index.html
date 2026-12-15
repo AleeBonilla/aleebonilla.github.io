@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alee Bonilla Projects</title>
+  <meta name="description" content="Alee Bonilla Projects construye asistentes de WhatsApp, automatizaciones y software a medida desde Costa Rica.">
+  <meta property="og:title" content="Alee Bonilla Projects">
+  <meta property="og:description" content="Asistentes de WhatsApp, automatizaciones y software a medida desde Costa Rica.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aleebonilla.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316302A'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='%23E9EEEA'%3EAB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --niebla: #E9EEEA;
+      --papel: #FBFCFB;
+      --bosque: #16302A;
+      --musgo: #4F6B5E;
+      --guaria: #8A3FA8;
+      --guaria-claro: #EEE1F4;
+      --linea: #C9D4CD;
+
+      --f: "Bricolage Grotesque", system-ui, sans-serif;
+      --s-0: 1rem;        /* 18px base */
+      --s-1: 1.333rem;
+      --s-2: 1.777rem;
+      --s-hero: clamp(3.9rem, 14vw, 9.5rem);
+      --ancho: 72rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { font-size: 112.5%; }
+    body {
+      margin: 0;
+      font-family: var(--f);
+      font-variation-settings: "opsz" 16;
+      font-size: var(--s-0);
+      line-height: 1.55;
+      color: var(--bosque);
+      background: var(--niebla);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--guaria); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--guaria); outline-offset: 3px; border-radius: 4px; }
+
+    .marco { width: min(100% - 2.5rem, var(--ancho)); margin-inline: auto; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: clamp(2rem, 6vw, 5rem);
+      align-items: end;
+      padding-block: clamp(3rem, 9vw, 7rem) clamp(3rem, 7vw, 5.5rem);
+    }
+
+    .nombre {
+      margin: 0;
+      font-size: var(--s-hero);
+      font-weight: 800;
+      font-variation-settings: "opsz" 96, "wdth" 75;
+      line-height: 0.86;
+      letter-spacing: -0.02em;
+    }
+    .nombre span { display: block; }
+    .nombre .projects {
+      font-weight: 400;
+      font-variation-settings: "opsz" 96, "wdth" 75;
+      color: var(--musgo);
+    }
+
+    .bajada {
+      max-width: 34rem;
+      margin: 2rem 0 0;
+      font-size: var(--s-1);
+      line-height: 1.4;
+    }
+
+    .acciones { margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; }
+    .boton {
+      display: inline-block;
+      padding: 0.8rem 1.4rem;
+      border-radius: 999px;
+      background: var(--bosque);
+      color: var(--papel);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .boton:hover { background: #0E221D; }
+
+    /* ---------- Conversación ---------- */
+    .chat {
+      margin: 0;
+      padding: 1.5rem;
+      background: var(--papel);
+      border-radius: 28px 28px 28px 6px;
+      box-shadow: 0 1px 0 var(--linea), 0 24px 48px -28px rgba(22, 48, 42, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      list-style: none;
+    }
+    .chat-titulo {
+      font-size: 0.85rem;
+      color: var(--musgo);
+      margin: 0 0 0.4rem;
+    }
+    .msg {
+      max-width: 85%;
+      padding: 0.65rem 0.95rem;
+      line-height: 1.4;
+      opacity: 0;
+      transform: translateY(6px);
+      animation: entra 420ms cubic-bezier(.2, .7, .2, 1) forwards;
+    }
+    .msg.cliente {
+      align-self: flex-start;
+      background: var(--niebla);
+      border-radius: 18px 18px 18px 4px;
+    }
+    .msg.asistente {
+      align-self: flex-end;
+      background: var(--guaria-claro);
+      border-radius: 18px 18px 4px 18px;
+    }
+    .msg.confirmado {
+      align-self: flex-end;
+      background: var(--guaria);
+      color: var(--papel);
+      border-radius: 18px 18px 4px 18px;
+    }
+    .msg:nth-child(2) { animation-delay: 300ms; }
+    .msg:nth-child(3) { animation-delay: 1100ms; }
+    .msg:nth-child(4) { animation-delay: 1900ms; }
+    .msg:nth-child(5) { animation-delay: 2600ms; }
+
+    @keyframes entra { to { opacity: 1; transform: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .msg { animation: none; opacity: 1; transform: none; }
+    }
+
+    /* ---------- Secciones ---------- */
+    .seccion { padding-block: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--linea); }
+    .seccion h2 {
+      margin: 0 0 2rem;
+      font-size: var(--s-2);
+      font-weight: 700;
+      font-variation-settings: "opsz" 48, "wdth" 85;
+      line-height: 1.1;
+    }
+
+    .servicios {
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem clamp(1.5rem, 4vw, 3.5rem);
+    }
+    .servicios dt {
+      font-weight: 700;
+      font-size: var(--s-1);
+      font-variation-settings: "opsz" 32;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+    .servicios dd { margin: 0; color: var(--musgo); max-width: 30ch; }
+
+    .privacidad p, .texto { max-width: 62ch; margin: 0 0 1rem; }
+    .privacidad p:last-child { margin-bottom: 0; }
+
+    footer {
+      padding-block: 2rem 3rem;
+      border-top: 1px solid var(--linea);
+      color: var(--musgo);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 2rem;
+    }
+    footer p { margin: 0; }
+
+    /* ---------- Responsivo ---------- */
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; align-items: start; }
+      .servicios { grid-template-columns: 1fr; }
+      .servicios dd { max-width: 48ch; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="marco hero">
+      <div>
+        <h1 class="nombre"><span>Alee Bonilla</span> <span class="projects">Projects</span></h1>
+        <p class="bajada">Hacemos asistentes de WhatsApp y automatizaciones que conectan las conversaciones con tus clientes con tu calendario y el resto de tus herramientas.</p>
+        <p class="acciones">
+          <a class="boton" href="#contacto">Contactarnos</a>
+          <a href="https://github.com/AleeBonilla">Ver proyectos en GitHub</a>
+        </p>
+      </div>
+
+      <ol class="chat" aria-label="Ejemplo de conversación con un asistente que agenda una cita">
+        <li class="chat-titulo" aria-hidden="true">Así se ve un asistente agendando una cita</li>
+        <li class="msg cliente">Hola, ¿tienen espacio mañana a las 11?</li>
+        <li class="msg asistente">Sí, mañana a las 11:00 está libre. ¿La agendo por 30 minutos?</li>
+        <li class="msg cliente">Sí, por favor</li>
+        <li class="msg confirmado">Listo. Quedó en el calendario para mañana de 11:00 a 11:30.</li>
+      </ol>
+    </header>
+
+    <section class="seccion" aria-labelledby="que-hacemos">
+      <div class="marco">
+        <h2 id="que-hacemos">Qué hacemos</h2>
+        <dl class="servicios">
+          <div>
+            <dt>Asistentes de WhatsApp</dt>
+            <dd>Responden consultas, agendan citas y pasan la conversación a una persona cuando hace falta.</dd>
+          </div>
+          <div>
+            <dt>Automatizaciones</dt>
+            <dd>Flujos que mueven la información entre WhatsApp, Google Calendar y otras herramientas sin trabajo manual.</dd>
+          </div>
+          <div>
+            <dt>Software a medida</dt>
+            <dd>Aplicaciones web y APIs para lo que no resuelve una herramienta existente.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="seccion privacidad" id="privacidad" aria-labelledby="titulo-privacidad">
+      <div class="marco">
+        <h2 id="titulo-privacidad">Privacidad</h2>
+        <p>Cuando nos escribes por WhatsApp, usamos tus mensajes y tu número solo para responderte y completar lo que pides, por ejemplo agendar una cita.</p>
+        <p>No vendemos tus datos ni los compartimos con terceros para publicidad. Si quieres que borremos tu información, pídelo por el mismo chat de WhatsApp.</p>
+      </div>
+    </section>
+
+    <section class="seccion" id="contacto" aria-labelledby="titulo-contacto">
+      <div class="marco">
+        <h2 id="titulo-contacto">Contacto</h2>
+        <p class="texto">Encuentra nuestros proyectos y escríbenos desde <a href="https://github.com/AleeBonilla">github.com/AleeBonilla</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="marco">
+    <p>© 2026 Alee Bonilla Projects</p>
+    <p>Costa Rica</p>
+  </footer>
+</body>
+</html>
